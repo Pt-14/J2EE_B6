@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{_layout :: head}">
+    <title>Add Product</title>
+</head>
+<body>
+<div th:replace="~{_layout :: nav}"></div>
+
+<div class="container body-content">
+    <h2>Add Product</h2>
+    <form th:action="@{/products/add}" th:object="${product}" method="post" enctype="multipart/form-data" class="form">
+        <input type="hidden" th:field="*{id}" />
+        <input type="hidden" th:field="*{image}" />
+        <div class="form-group mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" th:field="*{name}" id="name" placeholder="Product Name" />
+            <small th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger"></small>
+        </div>
+        <div class="form-group mb-3">
+            <label class="form-label">Image</label>
+            <ul class="nav nav-tabs mb-2" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" type="button" data-bs-toggle="tab" data-bs-target="#tab-file">Upload file</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#tab-url">URL link</button>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="tab-file">
+                    <input type="file" class="form-control" name="imageFile" id="imageFile" accept="image/*" />
+                </div>
+                <div class="tab-pane fade" id="tab-url">
+                    <input type="text" class="form-control" name="imageUrl" id="imageUrl" placeholder="https://example.com/image.jpg" />
+                </div>
+            </div>
+            <div th:if="${product.image}" class="mt-2">
+                <small class="text-muted">Current image:</small>
+                <img th:src="${product.image}" width="100" class="d-block mt-1" />
+            </div>
+        </div>
+        <div class="form-group mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="number" class="form-control" th:field="*{price}" id="price" placeholder="Price" />
+            <small th:if="${#fields.hasErrors('price')}" th:errors="*{price}" class="text-danger"></small>
+        </div>
+        <div class="form-group mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select th:field="*{category.id}" class="form-control" id="category">
+                <option th:each="category : ${categories}"
+                        th:value="${category.id}"
+                        th:text="${category.name}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Add Product</button>
+    </form>
+</div>
+
+<div th:replace="~{_layout :: footer}"></div>
+</body>
+</html>
